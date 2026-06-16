@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&amp;family=Jost:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#EFE6D9;color:#473C30;font-family:'Jost',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  ::selection{background:#E3CBBD;color:#473C30}
+  input,textarea,button{font-family:inherit}
+  input:focus,textarea:focus{outline:none}
+  ::placeholder{color:#A89A88}
+  @keyframes pbrRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes pbrFade{from{opacity:0}to{opacity:1}}
+  @keyframes pbrFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .pbr-scroll::-webkit-scrollbar{height:6px;width:6px}
+  .pbr-scroll::-webkit-scrollbar-thumb{background:rgba(71,60,48,.2);border-radius:99px}
+</style>
+</helmet>
+<div style="--accent:{{ accent }}; min-height:100vh; background:{{ pageBg }}; overflow-x:hidden;">
+
+  <div style="background:#473C30; color:#EFE6D9; text-align:center; font-size:11px; letter-spacing:.28em; text-transform:uppercase; padding:9px 16px; font-weight:300;">By appointment only &nbsp;·&nbsp; Certified Russian Manicures &nbsp;·&nbsp; Toms River, NJ</div>
+
+  <nav style="position:sticky; top:0; z-index:50; background:rgba(243,236,225,.82); backdrop-filter:saturate(140%) blur(14px); -webkit-backdrop-filter:saturate(140%) blur(14px); border-bottom:1px solid rgba(71,60,48,.12);">
+    <div style="max-width:1200px; margin:0 auto; padding:0 28px; height:74px; display:flex; align-items:center; justify-content:space-between; gap:24px;">
+      <div onClick="{{ goHome }}" style="cursor:pointer; display:flex; flex-direction:column; align-items:flex-start; line-height:1;">
+        <span style="font-family:'Jost',sans-serif; font-size:8.5px; letter-spacing:.42em; text-transform:uppercase; color:var(--accent); margin-bottom:3px; padding-left:2px;">Nails</span>
+        <span style="font-family:'Cormorant Garamond',serif; font-size:22px; letter-spacing:.12em; text-transform:uppercase; color:#473C30; font-weight:500;">Polished by Raizy</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:30px;">
+        <div style="display:flex; align-items:center; gap:26px;" class="pbr-navlinks">
+          <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="6">
+            <div onClick="{{ l.onClick }}" style="cursor:pointer; position:relative; padding:4px 0;">
+              <span style="font-size:11.5px; letter-spacing:.18em; text-transform:uppercase; color:{{ l.color }}; font-weight:400;">{{ l.label }}</span>
+              <sc-if value="{{ l.active }}" hint-placeholder-val="{{ false }}"><div style="position:absolute; bottom:-2px; left:0; right:0; height:1px; background:var(--accent);"></div></sc-if>
+            </div>
+          </sc-for>
+        </div>
+        <div onClick="{{ bookNow }}" style="cursor:pointer; background:#473C30; color:#F4EEE4; font-size:11px; letter-spacing:.2em; text-transform:uppercase; padding:12px 22px; border-radius:999px; transition:transform .25s cubic-bezier(.16,1,.3,1), background .25s;" style-hover="background:var(--accent); transform:translateY(-1px);">Book</div>
+        <div onClick="{{ toggleMenu }}" class="pbr-burger" style="display:none; cursor:pointer; width:26px; height:16px; flex-direction:column; justify-content:space-between;"><span style="height:1.5px; background:#473C30; display:block;"></span><span style="height:1.5px; background:#473C30; display:block;"></span><span style="height:1.5px; background:#473C30; display:block;"></span></div>
+      </div>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="border-top:1px solid rgba(71,60,48,.12); padding:10px 28px 18px; display:flex; flex-direction:column; gap:2px; background:rgba(243,236,225,.97);">
+        <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="6">
+          <div onClick="{{ l.onClick }}" style="cursor:pointer; padding:12px 0; font-size:13px; letter-spacing:.16em; text-transform:uppercase; color:#473C30; border-bottom:1px solid rgba(71,60,48,.08);">{{ l.label }}</div>
+        </sc-for>
+      </div>
+    </sc-if>
+  </nav>
+
+  <main>
+    <!-- ===== HOME ===== -->
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+      
+
+      <section style="max-width: 1200px; margin: 0 auto; padding: 64px 28px 30px; display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; position: relative" class="pbr-hero">
+        <div style="animation: pbrRise .9s cubic-bezier(.16,1,.3,1) both; position: relative">
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:26px;">
+            <div style="width:34px; height:1px; background:var(--accent);"></div>
+            <span style="font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--accent);">Clean · Structured · Refined</span>
+          </div>
+          <h1 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(44px,6vw,76px); line-height:1.02; letter-spacing:-.01em; color:#3C3328; margin:0 0 24px;">{{ heroLine1 }}<br><em style="font-style:italic; color:var(--accent);">{{ heroLine2 }}</em></h1>
+          <p style="font-family:'Jost',sans-serif; font-weight:300; font-size:16.5px; line-height:1.75; color:#6E6253; max-width:440px; margin:0 0 36px;">A meticulous dry Russian manicure — gentle cuticle work, a structured hard-gel finish and a result that lasts. By appointment, in Toms River.</p>
+          <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+            <div onClick="{{ bookNow }}" style="cursor:pointer; background:#473C30; color:#F4EEE4; font-size:12px; letter-spacing:.2em; text-transform:uppercase; padding:16px 30px; border-radius:999px; transition:transform .25s cubic-bezier(.16,1,.3,1), background .25s;" style-hover="background:var(--accent); transform:translateY(-2px);">Book an appointment</div>
+            <div onClick="{{ goServices }}" style="cursor:pointer; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:#473C30; padding:16px 8px; border-bottom:1px solid var(--accent);">View the menu</div>
+          </div>
+        </div>
+        <div style="position:relative; animation:pbrFade 1.4s ease both;">
+          <div style="position:relative; border-radius:230px 230px 18px 18px; overflow:hidden; aspect-ratio:4/5; box-shadow:0 30px 70px -30px rgba(71,60,48,.45); border:1px solid rgba(255,255,255,.5);">
+            <img src="./nails-copy-mqgmyuci.jpeg" alt="Certified Russian manicure" style="width: 100%; height: 100%; object-fit: cover; object-position: center; position: static">
+          </div>
+          
+        </div>
+      <div style="position: absolute; left: 429px; background: #FBF7F1; border: 1px solid rgba(71,60,48,.12); border-radius: 999px; width: 118px; height: 118px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 18px 40px -18px rgba(71,60,48,.4); animation: pbrFloat 6s ease-in-out infinite; top: 377px">
+            
+            <span style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:30px; color:var(--accent); line-height:1;">est.</span><span style="font-family:'Jost',sans-serif; font-size:10px; letter-spacing:.28em; color:#6E6253; margin-top:5px;">2024</span>
+          </div></section><section style="max-width:1200px; margin:0 auto; padding:40px 28px 56px;">
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(71,60,48,.12); border:1px solid rgba(71,60,48,.12); border-radius:18px; overflow:hidden;" class="pbr-trio">
+          <sc-for list="{{ pillars }}" as="p" hint-placeholder-count="3">
+            <div style="background:#FBF7F1; padding:38px 30px;">
+              <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:20px; color:var(--accent); margin-bottom:14px;">{{ p.num }}</div>
+              <h3 style="font-family:'Cormorant Garamond',serif; font-weight:500; font-size:23px; color:#3C3328; margin:0 0 10px;">{{ p.title }}</h3>
+              <p style="font-weight:300; font-size:14px; line-height:1.7; color:#6E6253; margin:0;">{{ p.body }}</p>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="background:#E7DBC9; border-top:1px solid rgba(71,60,48,.1); border-bottom:1px solid rgba(71,60,48,.1);">
+        <div style="max-width:1200px; margin:0 auto; padding:70px 28px; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;" class="pbr-signature">
+          <div>
+            <span style="font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--accent);">The signature</span>
+            <h2 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(34px,4.4vw,52px); line-height:1.05; color:#3C3328; margin:16px 0 18px;">Russian Manicure</h2>
+            <p style="font-weight:300; font-size:16px; line-height:1.78; color:#6E6253; max-width:460px; margin:0 0 28px;">A precise, dry technique that reveals the full nail bed for a clean, elongated look — finished with builder gel for strength that wears beautifully for weeks.</p>
+            <div style="display:flex; align-items:baseline; gap:14px; margin-bottom:30px;">
+              <span style="font-family:'Cormorant Garamond',serif; font-size:46px; color:#3C3328;">$55</span>
+              <span style="font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:#9C8B77;">soft / hard gel</span>
+            </div>
+            <div onClick="{{ goServices }}" style="cursor:pointer; display:inline-block; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:#473C30; padding-bottom:5px; border-bottom:1px solid var(--accent);">See full price list →</div>
+          </div>
+          <div style="display:flex; gap:18px;">
+            <div style="flex:1; border-radius:160px 160px 14px 14px; overflow:hidden; aspect-ratio:3/5; background:linear-gradient(160deg,#E5D3C9,#D8C7B7); box-shadow:0 22px 50px -26px rgba(71,60,48,.5);"></div>
+            <div style="flex:1; margin-top:38px; border-radius:14px 14px 160px 160px; overflow:hidden; aspect-ratio:3/5; background:linear-gradient(160deg,#EADBD4,#DDCBC0); box-shadow:0 22px 50px -26px rgba(71,60,48,.5);"></div>
+          </div>
+        </div>
+      </section>
+
+      <section style="max-width:1200px; margin:0 auto; padding:72px 28px 30px;">
+        <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:34px;">
+          <div>
+            <span style="font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--accent);">Recent work</span>
+            <h2 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(30px,4vw,46px); color:#3C3328; margin:14px 0 0;">A quiet portfolio</h2>
+          </div>
+          <div onClick="{{ goGallery }}" style="cursor:pointer; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:#473C30; padding-bottom:5px; border-bottom:1px solid var(--accent); white-space:nowrap;">View gallery →</div>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px;" class="pbr-gteaser">
+          <sc-for list="{{ galleryTeaser }}" as="g" hint-placeholder-count="4">
+            <div style="position:relative; aspect-ratio:4/5; border-radius:14px; overflow:hidden; background:{{ g.tone }}; box-shadow:0 14px 34px -22px rgba(71,60,48,.5);">
+              <sc-if value="{{ g.isImg }}" hint-placeholder-val="{{ false }}"><img src="{{ g.url }}" alt="{{ g.caption }}" style="width:100%; height:100%; object-fit:cover;"></sc-if>
+              <div style="position:absolute; left:0; right:0; bottom:0; padding:14px; background:linear-gradient(to top, rgba(60,51,40,.55), transparent);"><span style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:15px; color:#FBF7F1;">{{ g.caption }}</span></div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="max-width:1200px; margin:0 auto; padding:60px 28px 90px;">
+        <div style="background:#473C30; border-radius:24px; padding:64px 48px; text-align:center; position:relative; overflow:hidden;">
+          <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(28px,4vw,44px); line-height:1.25; color:#F4EEE4; max-width:680px; margin:0 auto 30px;">“Slots fill up quickly through the season — reserve the chair that's truly yours.”</div>
+          <div onClick="{{ bookNow }}" style="cursor:pointer; display:inline-block; background:#F4EEE4; color:#473C30; font-size:12px; letter-spacing:.2em; text-transform:uppercase; padding:16px 34px; border-radius:999px; transition:transform .25s;" style-hover="transform:translateY(-2px);">Reserve your appointment</div>
+        </div>
+      </section>
+    </sc-if>
+    <!-- ===== SERVICES ===== -->
+    <sc-if value="{{ isServices }}" hint-placeholder-val="{{ false }}">
+      <section style="max-width:1100px; margin:0 auto; padding:62px 28px 30px; text-align:center;">
+        <span style="font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--accent);">The menu</span>
+        <h1 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(40px,5.5vw,66px); letter-spacing:.02em; color:#3C3328; margin:14px 0 16px;">Price List</h1>
+        <div style="width:44px; height:1px; background:var(--accent); margin:0 auto 18px;"></div>
+        <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:19px; color:#6E6253; margin:0 auto; max-width:520px;">Russian Manicure pricing reflects the advanced, dry technique.</p>
+      </section>
+      <section style="max-width:1040px; margin:0 auto; padding:24px 28px 20px;">
+        <sc-for list="{{ servicesList }}" as="s" hint-placeholder-count="1">
+          <div style="background:#FBF7F1; border:1px solid rgba(71,60,48,.12); border-radius:18px; padding:34px 36px; display:flex; align-items:flex-start; justify-content:space-between; gap:28px; margin-bottom:16px;">
+            <div style="max-width:560px;">
+              <h3 style="font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:500; font-size:28px; color:#3C3328; margin:0 0 4px;">{{ s.name }}</h3>
+              <div style="font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin-bottom:14px;">{{ s.blurb }}</div>
+              <p style="font-weight:300; font-size:15px; line-height:1.72; color:#6E6253; margin:0;">{{ s.desc }}</p>
+            </div>
+            <div style="font-family:'Cormorant Garamond',serif; font-size:44px; color:#3C3328; white-space:nowrap;">{{ s.priceLabel }}</div>
+          </div>
+        </sc-for>
+      </section>
+      <section style="max-width:1040px; margin:0 auto; padding:24px 28px 30px;">
+        <div style="font-size:11px; letter-spacing:.26em; text-transform:uppercase; color:#9C8B77; margin-bottom:18px; text-align:center;">Add to any set</div>
+        <div style="background:#E7DBC9; border-radius:18px; overflow:hidden; border:1px solid rgba(71,60,48,.12);">
+          <sc-for list="{{ addonsList }}" as="a" hint-placeholder-count="3">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:20px; padding:22px 30px; border-bottom:1px solid rgba(71,60,48,.1);">
+              <div>
+                <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:21px; color:#3C3328;">{{ a.name }}</div>
+                <div style="font-weight:300; font-size:13.5px; color:#6E6253; margin-top:2px;">{{ a.desc }}</div>
+              </div>
+              <div style="font-family:'Cormorant Garamond',serif; font-size:26px; color:var(--accent); white-space:nowrap;">{{ a.priceLabel }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+      <section style="max-width:1040px; margin:0 auto; padding:34px 28px 80px; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;" class="pbr-pricepic">
+        <div style="border-radius:16px; overflow:hidden; box-shadow:0 24px 56px -28px rgba(71,60,48,.5); border:1px solid rgba(255,255,255,.4);">
+          <img src="assets/price-list.jpeg" alt="Polished by Raizy price list" style="width:100%; display:block;">
+        </div>
+        <div>
+          <h2 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:38px; color:#3C3328; margin:0 0 16px;">Ready when you are</h2>
+          <p style="font-weight:300; font-size:15.5px; line-height:1.75; color:#6E6253; margin:0 0 28px; max-width:380px;">Choose your service, add a design, and request a time. A {{ depositLabelTop }} deposit holds your slot and goes toward your manicure.</p>
+          <div onClick="{{ bookNow }}" style="cursor:pointer; display:inline-block; background:#473C30; color:#F4EEE4; font-size:12px; letter-spacing:.2em; text-transform:uppercase; padding:16px 30px; border-radius:999px;" style-hover="background:var(--accent);">Book now</div>
+        </div>
+      </section>
+    </sc-if>
+
+    <!-- ===== ABOUT ===== -->
+    <sc-if value="{{ isAbout }}" hint-placeholder-val="{{ false }}">
+      <section style="max-width:1100px; margin:0 auto; padding:64px 28px 40px; display:grid; grid-template-columns:.92fr 1.08fr; gap:56px; align-items:center;" class="pbr-about">
+        <div style="border-radius:200px 200px 16px 16px; overflow:hidden; aspect-ratio:4/5; box-shadow:0 26px 60px -30px rgba(71,60,48,.5); border:1px solid rgba(255,255,255,.45);">
+          <img src="assets/russian-manicure.jpeg" alt="Russian manicure detail" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+        <div>
+          <span style="font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--accent);">About</span>
+          <h1 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(36px,4.6vw,56px); line-height:1.06; color:#3C3328; margin:14px 0 22px;">Meet Raizy</h1>
+          <p style="font-weight:300; font-size:16px; line-height:1.8; color:#6E6253; margin:0 0 18px;">Polished by Raizy is a private, by-appointment nail studio in Toms River, New Jersey, specialising in the certified Russian manicure — a precise, dry technique built around the health of your natural nail.</p>
+          <p style="font-weight:300; font-size:16px; line-height:1.8; color:#6E6253; margin:0 0 28px;">Every set is unhurried and one-on-one: meticulous cuticle work, a structured builder-gel finish, and a clean result that wears beautifully for weeks. No rush, no crowds — just a calm chair and considered work.</p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+            <sc-for list="{{ pillars }}" as="p" hint-placeholder-count="3">
+              <div style="background:#FBF7F1; border:1px solid rgba(71,60,48,.1); border-radius:12px; padding:18px 20px;">
+                <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:20px; color:var(--accent); margin-bottom:6px;">{{ p.title }}</div>
+                <div style="font-weight:300; font-size:13px; line-height:1.6; color:#6E6253;">{{ p.body }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+      <section style="background:#473C30; margin-top:40px;">
+        <div style="max-width:1000px; margin:0 auto; padding:60px 28px; text-align:center;">
+          <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(24px,3.4vw,38px); line-height:1.4; color:#F4EEE4;">Clean. Structured. Refined.<br>Healthy, long-lasting manicures — by appointment only.</div>
+          <div onClick="{{ bookNow }}" style="cursor:pointer; display:inline-block; margin-top:30px; background:#F4EEE4; color:#473C30; font-size:12px; letter-spacing:.2em; text-transform:uppercase; padding:15px 32px; border-radius:999px;">Book with Raizy</div>
+        </div>
+      </section>
+    </sc-if>
+
+    <!-- ===== GALLERY ===== -->
+    <sc-if value="{{ isGallery }}" hint-placeholder-val="{{ false }}">
+      <section style="max-width:1100px; margin:0 auto; padding:62px 28px 30px; text-align:center;">
+        <span style="font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--accent);">Portfolio</span>
+        <h1 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(40px,5.5vw,64px); color:#3C3328; margin:14px 0 16px;">The Gallery</h1>
+        <div style="width:44px; height:1px; background:var(--accent); margin:0 auto 18px;"></div>
+        <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:19px; color:#6E6253; margin:0 auto; max-width:520px;">A quiet record of structured sets, soft chromes and considered finishes.</p>
+      </section>
+      <section style="max-width:1160px; margin:0 auto; padding:30px 28px 90px;">
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:18px;" class="pbr-grid">
+          <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="8">
+            <div style="position:relative; aspect-ratio:4/5; border-radius:16px; overflow:hidden; background:{{ g.tone }}; box-shadow:0 16px 38px -24px rgba(71,60,48,.5); transition:transform .4s cubic-bezier(.16,1,.3,1);" style-hover="transform:translateY(-5px);">
+              <sc-if value="{{ g.isImg }}" hint-placeholder-val="{{ false }}"><img src="{{ g.url }}" alt="{{ g.caption }}" style="width:100%; height:100%; object-fit:cover;"></sc-if>
+              <div style="position:absolute; left:0; right:0; bottom:0; padding:18px; background:linear-gradient(to top, rgba(60,51,40,.5), transparent);"><span style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:17px; color:#FBF7F1;">{{ g.caption }}</span></div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="text-align:center; margin-top:48px;">
+          <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:18px; color:#6E6253; margin:0 0 22px;">See more on Instagram</p>
+          <div style="display:inline-flex; gap:14px;">
+            <div style="font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:#473C30; border:1px solid rgba(71,60,48,.3); padding:14px 26px; border-radius:999px;">{{ studioIg }}</div>
+            <div onClick="{{ bookNow }}" style="cursor:pointer; background:#473C30; color:#F4EEE4; font-size:12px; letter-spacing:.2em; text-transform:uppercase; padding:14px 26px; border-radius:999px;" style-hover="background:var(--accent);">Book a set</div>
+          </div>
+        </div>
+      </section>
+    </sc-if>
+
+    <!-- ===== BOOKING ===== -->
+    <sc-if value="{{ isBooking }}" hint-placeholder-val="{{ false }}">
+      <section style="max-width:920px; margin:0 auto; padding:56px 28px 90px;">
+        <div style="text-align:center; margin-bottom:36px;">
+          <span style="font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--accent);">Reserve</span>
+          <h1 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(36px,5vw,56px); color:#3C3328; margin:12px 0 0;">Book your appointment</h1>
+        </div>
+
+        <sc-if value="{{ bkNotDone }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex; align-items:center; justify-content:center; gap:0; margin-bottom:38px;">
+          <sc-for list="{{ stepDots }}" as="d" hint-placeholder-count="3">
+            <div style="display:flex; align-items:center;">
+              <div style="width:30px; height:30px; border-radius:999px; display:flex; align-items:center; justify-content:center; font-size:12px; background:{{ d.bg }}; color:{{ d.fg }}; border:1px solid {{ d.border }};">{{ d.n }}</div>
+              <sc-if value="{{ d.line }}" hint-placeholder-val="{{ true }}"><div style="width:54px; height:1px; background:rgba(71,60,48,.2);"></div></sc-if>
+            </div>
+          </sc-for>
+        </div>
+        </sc-if>
+
+        <!-- step 1: service + add-ons -->
+        <sc-if value="{{ bkIs1 }}" hint-placeholder-val="{{ true }}">
+          <div style="background:#FBF7F1; border:1px solid rgba(71,60,48,.12); border-radius:20px; padding:34px;">
+            <div style="font-family:'Cormorant Garamond',serif; font-size:26px; color:#3C3328; margin-bottom:6px;">Choose your service</div>
+            <div style="font-weight:300; font-size:14px; color:#6E6253; margin-bottom:22px;">Every appointment begins with a certified Russian manicure.</div>
+            <sc-for list="{{ serviceOptions }}" as="s" hint-placeholder-count="1">
+              <div onClick="{{ s.onSelect }}" style="cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:18px; padding:20px 22px; border-radius:14px; border:1px solid {{ s.border }}; background:{{ s.bg }}; margin-bottom:12px; transition:border-color .2s;">
+                <div><div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:22px; color:#3C3328;">{{ s.name }}</div><div style="font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-top:3px;">{{ s.blurb }}</div></div>
+                <div style="font-family:'Cormorant Garamond',serif; font-size:30px; color:#3C3328;">{{ s.priceLabel }}</div>
+              </div>
+            </sc-for>
+            <div style="font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#9C8B77; margin:26px 0 14px;">Add designs &amp; extras</div>
+            <sc-for list="{{ addonOptions }}" as="a" hint-placeholder-count="3">
+              <div onClick="{{ a.onToggle }}" style="cursor:pointer; display:flex; align-items:center; gap:16px; padding:16px 20px; border-radius:14px; border:1px solid {{ a.border }}; background:{{ a.bg }}; margin-bottom:10px;">
+                <div style="width:22px; height:22px; border-radius:6px; border:1.5px solid {{ a.boxBorder }}; background:{{ a.boxBg }}; display:flex; align-items:center; justify-content:center; color:#F4EEE4; font-size:13px; flex:0 0 auto;">{{ a.tick }}</div>
+                <div style="flex:1;"><div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:19px; color:#3C3328;">{{ a.name }}</div><div style="font-weight:300; font-size:12.5px; color:#6E6253;">{{ a.desc }}</div></div>
+                <div style="font-family:'Cormorant Garamond',serif; font-size:22px; color:var(--accent);">{{ a.priceLabel }}</div>
+              </div>
+            </sc-for>
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-top:26px; padding-top:22px; border-top:1px solid rgba(71,60,48,.12);">
+              <div style="font-weight:300; color:#6E6253; font-size:14px;">Estimated total <span style="font-family:'Cormorant Garamond',serif; font-size:24px; color:#3C3328; margin-left:8px;">{{ bookingSummary.totalLabel }}</span></div>
+              <div onClick="{{ bkNext1 }}" style="cursor:pointer; background:#473C30; color:#F4EEE4; font-size:12px; letter-spacing:.2em; text-transform:uppercase; padding:15px 32px; border-radius:999px;" style-hover="background:var(--accent);">Continue</div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- step 2: date + time -->
+        <sc-if value="{{ bkIs2 }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#FBF7F1; border:1px solid rgba(71,60,48,.12); border-radius:20px; padding:34px;">
+            <div style="font-family:'Cormorant Garamond',serif; font-size:26px; color:#3C3328; margin-bottom:6px;">Pick a date</div>
+            <div style="font-weight:300; font-size:14px; color:#6E6253; margin-bottom:20px;">Request any open day in the next three weeks.</div>
+            <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:9px; margin-bottom:30px;">
+              <sc-for list="{{ dayOptions }}" as="d" hint-placeholder-count="21">
+                <div onClick="{{ d.onSelect }}" style="cursor:pointer; text-align:center; padding:11px 4px; border-radius:12px; border:1px solid {{ d.border }}; background:{{ d.bg }};">
+                  <div style="font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:{{ d.sub }};">{{ d.weekday }}</div>
+                  <div style="font-family:'Cormorant Garamond',serif; font-size:22px; color:{{ d.fg }}; line-height:1.2;">{{ d.dayNum }}</div>
+                  <div style="font-size:9px; text-transform:uppercase; letter-spacing:.08em; color:{{ d.sub }};">{{ d.monthLabel }}</div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="font-family:'Cormorant Garamond',serif; font-size:26px; color:#3C3328; margin-bottom:16px;">Pick a time</div>
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px;">
+              <sc-for list="{{ timeOptions }}" as="t" hint-placeholder-count="6">
+                <div onClick="{{ t.onSelect }}" style="cursor:pointer; text-align:center; padding:15px; border-radius:12px; border:1px solid {{ t.border }}; background:{{ t.bg }}; color:{{ t.color }}; font-size:14px; letter-spacing:.04em; text-decoration:{{ t.strike }};">{{ t.label }}</div>
+              </sc-for>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-top:30px;">
+              <div onClick="{{ bkTo1 }}" style="cursor:pointer; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:#6E6253;">← Back</div>
+              <div onClick="{{ bkNext2 }}" style="cursor:pointer; background:{{ next2Bg }}; color:#F4EEE4; font-size:12px; letter-spacing:.2em; text-transform:uppercase; padding:15px 32px; border-radius:999px;">Continue</div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- step 3: details + deposit -->
+        <sc-if value="{{ bkIs3 }}" hint-placeholder-val="{{ false }}">
+          <div style="display:grid; grid-template-columns:1.25fr .85fr; gap:18px;" class="pbr-bk3">
+            <div style="background:#FBF7F1; border:1px solid rgba(71,60,48,.12); border-radius:20px; padding:32px;">
+              <div style="font-family:'Cormorant Garamond',serif; font-size:26px; color:#3C3328; margin-bottom:18px;">Your details</div>
+              <div style="display:flex; flex-direction:column; gap:14px;">
+                <div><div style="font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:#9C8B77; margin-bottom:6px;">Full name</div><input value="{{ bkName }}" onChange="{{ onBkName }}" placeholder="Your name" style="width:100%; background:#EFE6D9; border:1px solid rgba(71,60,48,.14); border-radius:11px; padding:13px 15px; font-size:14px; color:#3C3328;"></div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                  <div><div style="font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:#9C8B77; margin-bottom:6px;">Phone</div><input value="{{ bkPhone }}" onChange="{{ onBkPhone }}" placeholder="(732) 000-0000" style="width:100%; background:#EFE6D9; border:1px solid rgba(71,60,48,.14); border-radius:11px; padding:13px 15px; font-size:14px; color:#3C3328;"></div>
+                  <div><div style="font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:#9C8B77; margin-bottom:6px;">Email</div><input value="{{ bkEmail }}" onChange="{{ onBkEmail }}" placeholder="you@email.com" style="width:100%; background:#EFE6D9; border:1px solid rgba(71,60,48,.14); border-radius:11px; padding:13px 15px; font-size:14px; color:#3C3328;"></div>
+                </div>
+                <div><div style="font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:#9C8B77; margin-bottom:6px;">Notes (optional)</div><textarea value="{{ bkNotes }}" onChange="{{ onBkNotes }}" placeholder="Inspo, shape, length…" rows="2" style="width:100%; background:#EFE6D9; border:1px solid rgba(71,60,48,.14); border-radius:11px; padding:13px 15px; font-size:14px; color:#3C3328; resize:vertical; font-family:'Jost',sans-serif;"></textarea></div>
+              </div>
+              <div style="margin-top:24px; padding-top:22px; border-top:1px solid rgba(71,60,48,.12);">
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;"><div style="font-family:'Cormorant Garamond',serif; font-size:22px; color:#3C3328;">Deposit</div><div style="font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:#fff; background:var(--accent); padding:4px 9px; border-radius:999px;">Secured by Stripe</div></div>
+                <div style="display:flex; align-items:center; gap:8px; background:#EFE6D9; border:1px solid rgba(71,60,48,.14); border-radius:11px; padding:13px 15px;">
+                  <input value="{{ bkCard }}" onChange="{{ onBkCard }}" placeholder="Card number" style="flex:1; background:transparent; border:none; font-size:14px; color:#3C3328;">
+                  <span style="font-size:11px; letter-spacing:.12em; color:#9C8B77;">MM/YY</span><span style="font-size:11px; letter-spacing:.12em; color:#9C8B77;">CVC</span>
+                </div>
+                <div style="font-size:11.5px; font-weight:300; color:#9C8B77; margin-top:8px;">A {{ depositLabelTop }} deposit confirms your slot &amp; is applied to your service.</div>
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-top:24px;">
+                <div onClick="{{ bkTo2 }}" style="cursor:pointer; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:#6E6253;">← Back</div>
+                <div onClick="{{ submitBooking }}" style="cursor:pointer; background:{{ submitBg }}; color:#F4EEE4; font-size:12px; letter-spacing:.18em; text-transform:uppercase; padding:15px 30px; border-radius:999px;">Pay {{ depositLabelTop }} &amp; request</div>
+              </div>
+            </div>
+            <div style="background:#473C30; border-radius:20px; padding:30px; align-self:start;">
+              <div style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:#9C8B77; margin-bottom:20px;">Summary</div>
+              <div style="display:flex; flex-direction:column; gap:14px; color:#D8CBB9; font-weight:300; font-size:14px;">
+                <div style="display:flex; justify-content:space-between; gap:12px;"><span style="color:#9C8B77;">Service</span><span style="color:#F4EEE4; text-align:right;">{{ bookingSummary.serviceName }}</span></div>
+                <div style="display:flex; justify-content:space-between; gap:12px;"><span style="color:#9C8B77;">Add-ons</span><span style="color:#F4EEE4; text-align:right;">{{ bookingSummary.addonsLabel }}</span></div>
+                <div style="display:flex; justify-content:space-between; gap:12px;"><span style="color:#9C8B77;">Date</span><span style="color:#F4EEE4; text-align:right;">{{ bookingSummary.dateLabel }}</span></div>
+                <div style="display:flex; justify-content:space-between; gap:12px;"><span style="color:#9C8B77;">Time</span><span style="color:#F4EEE4; text-align:right;">{{ bookingSummary.timeLabel }}</span></div>
+                <div style="height:1px; background:rgba(255,255,255,.12); margin:4px 0;"></div>
+                <div style="display:flex; justify-content:space-between;"><span style="color:#9C8B77;">Service total</span><span style="font-family:'Cormorant Garamond',serif; font-size:20px; color:#F4EEE4;">{{ bookingSummary.totalLabel }}</span></div>
+                <div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="color:#F4EEE4;">Due now</span><span style="font-family:'Cormorant Garamond',serif; font-size:30px; color:#F4EEE4;">{{ bookingSummary.depositLabel }}</span></div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- step 4: confirmation -->
+        <sc-if value="{{ bkIs4 }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#FBF7F1; border:1px solid rgba(71,60,48,.12); border-radius:20px; padding:54px 40px; text-align:center;">
+            <div style="width:64px; height:64px; border-radius:999px; background:var(--accent); color:#F4EEE4; display:flex; align-items:center; justify-content:center; font-size:30px; margin:0 auto 22px;">✓</div>
+            <h2 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:36px; color:#3C3328; margin:0 0 12px;">Request received</h2>
+            <p style="font-weight:300; font-size:15.5px; line-height:1.7; color:#6E6253; max-width:440px; margin:0 auto 26px;">Thank you, {{ bookingSummary.serviceName }} on {{ bookingSummary.dateLabel }} at {{ bookingSummary.timeLabel }}. Raizy will confirm shortly — your deposit holds the slot.</p>
+            <div style="display:inline-flex; gap:12px;">
+              <div onClick="{{ resetBooking }}" style="cursor:pointer; border:1px solid rgba(71,60,48,.3); color:#473C30; font-size:12px; letter-spacing:.18em; text-transform:uppercase; padding:14px 26px; border-radius:999px;">Book another</div>
+              <div onClick="{{ goHome }}" style="cursor:pointer; background:#473C30; color:#F4EEE4; font-size:12px; letter-spacing:.18em; text-transform:uppercase; padding:14px 26px; border-radius:999px;">Back home</div>
+            </div>
+          </div>
+        </sc-if>
+      </section>
+    </sc-if>
+
+    <!-- ===== FAQ / AFTERCARE ===== -->
+    <sc-if value="{{ isFaq }}" hint-placeholder-val="{{ false }}">
+      <section style="max-width:860px; margin:0 auto; padding:62px 28px 30px; text-align:center;">
+        <span style="font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--accent);">Good to know</span>
+        <h1 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(38px,5vw,60px); color:#3C3328; margin:14px 0 16px;">FAQ &amp; Aftercare</h1>
+        <div style="width:44px; height:1px; background:var(--accent); margin:0 auto;"></div>
+      </section>
+      <section style="max-width:780px; margin:0 auto; padding:24px 28px 10px;">
+        <sc-for list="{{ faqItems }}" as="f" hint-placeholder-count="5">
+          <div onClick="{{ f.onToggle }}" style="cursor:pointer; background:#FBF7F1; border:1px solid rgba(71,60,48,.12); border-radius:14px; padding:22px 26px; margin-bottom:12px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:18px;">
+              <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:21px; color:#3C3328;">{{ f.q }}</div>
+              <div style="font-family:'Cormorant Garamond',serif; font-size:26px; color:var(--accent); line-height:1;">{{ f.sign }}</div>
+            </div>
+            <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}"><p style="font-weight:300; font-size:14.5px; line-height:1.75; color:#6E6253; margin:14px 0 0;">{{ f.a }}</p></sc-if>
+          </div>
+        </sc-for>
+      </section>
+      <section style="max-width:780px; margin:0 auto; padding:30px 28px 90px;">
+        <div style="background:#E7DBC9; border:1px solid rgba(71,60,48,.12); border-radius:18px; padding:34px 36px;">
+          <div style="font-family:'Cormorant Garamond',serif; font-size:28px; color:#3C3328; margin-bottom:18px;">Caring for your manicure</div>
+          <sc-for list="{{ aftercare }}" as="tip" hint-placeholder-count="5">
+            <div style="display:flex; gap:14px; padding:11px 0; border-bottom:1px solid rgba(71,60,48,.1);">
+              <div style="color:var(--accent); font-family:'Cormorant Garamond',serif; font-style:italic; font-size:18px; flex:0 0 auto;">—</div>
+              <div style="font-weight:300; font-size:14.5px; line-height:1.6; color:#6E6253;">{{ tip }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </sc-if>
+
+    <!-- ===== CONTACT ===== -->
+    <sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
+      <section style="max-width:1060px; margin:0 auto; padding:62px 28px 90px; display:grid; grid-template-columns:1fr 1fr; gap:48px;" class="pbr-contact">
+        <div>
+          <span style="font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--accent);">Say hello</span>
+          <h1 style="font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(38px,5vw,58px); line-height:1.05; color:#3C3328; margin:14px 0 22px;">Get in touch</h1>
+          <p style="font-weight:300; font-size:15.5px; line-height:1.75; color:#6E6253; margin:0 0 32px; max-width:380px;">Questions about a set, a design or availability? Send a note and Raizy will reply within a few hours.</p>
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <div><div style="font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; color:#9C8B77; margin-bottom:4px;">Studio</div><div style="font-family:'Cormorant Garamond',serif; font-size:21px; color:#3C3328;">{{ studioLocation }}</div></div>
+            <div><div style="font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; color:#9C8B77; margin-bottom:4px;">Phone</div><div style="font-family:'Cormorant Garamond',serif; font-size:21px; color:#3C3328;">{{ studioPhone }}</div></div>
+            <div><div style="font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; color:#9C8B77; margin-bottom:4px;">Instagram</div><div style="font-family:'Cormorant Garamond',serif; font-size:21px; color:#3C3328;">{{ studioIg }}</div></div>
+            <div><div style="font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; color:#9C8B77; margin-bottom:4px;">Hours</div><div style="font-family:'Cormorant Garamond',serif; font-size:21px; color:#3C3328;">{{ studioHours }}</div></div>
+          </div>
+        </div>
+        <div style="background:#FBF7F1; border:1px solid rgba(71,60,48,.12); border-radius:20px; padding:34px;">
+          <sc-if value="{{ ctSent }}" hint-placeholder-val="{{ false }}">
+            <div style="text-align:center; padding:40px 10px;">
+              <div style="width:56px; height:56px; border-radius:999px; background:var(--accent); color:#F4EEE4; display:flex; align-items:center; justify-content:center; font-size:26px; margin:0 auto 18px;">✓</div>
+              <div style="font-family:'Cormorant Garamond',serif; font-size:28px; color:#3C3328; margin-bottom:8px;">Message sent</div>
+              <p style="font-weight:300; font-size:14px; color:#6E6253; margin:0;">Thank you — Raizy will be in touch soon.</p>
+            </div>
+          </sc-if>
+          <sc-if value="{{ ctNotSent }}" hint-placeholder-val="{{ true }}">
+            <div style="font-family:'Cormorant Garamond',serif; font-size:26px; color:#3C3328; margin-bottom:20px;">Send a message</div>
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <input value="{{ ctName }}" onChange="{{ onCtName }}" placeholder="Your name" style="width:100%; background:#EFE6D9; border:1px solid rgba(71,60,48,.14); border-radius:11px; padding:13px 15px; font-size:14px; color:#3C3328;">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                <input value="{{ ctPhone }}" onChange="{{ onCtPhone }}" placeholder="Phone" style="width:100%; background:#EFE6D9; border:1px solid rgba(71,60,48,.14); border-radius:11px; padding:13px 15px; font-size:14px; color:#3C3328;">
+                <input value="{{ ctEmail }}" onChange="{{ onCtEmail }}" placeholder="Email" style="width:100%; background:#EFE6D9; border:1px solid rgba(71,60,48,.14); border-radius:11px; padding:13px 15px; font-size:14px; color:#3C3328;">
+              </div>
+              <textarea value="{{ ctMessage }}" onChange="{{ onCtMessage }}" placeholder="How can we help?" rows="4" style="width:100%; background:#EFE6D9; border:1px solid rgba(71,60,48,.14); border-radius:11px; padding:13px 15px; font-size:14px; color:#3C3328; resize:vertical; font-family:'Jost',sans-serif;"></textarea>
+              <div onClick="{{ submitContact }}" style="cursor:pointer; text-align:center; background:#473C30; color:#F4EEE4; font-size:12px; letter-spacing:.2em; text-transform:uppercase; padding:16px; border-radius:999px;" style-hover="background:var(--accent);">Send message</div>
+            </div>
+          </sc-if>
+        </div>
+      </section>
+    </sc-if>
+
+    <!-- END VIEWS -->
+  </main>
+
+  <footer style="background:#3C3328; color:#D8CBB9;">
+    <div style="max-width:1200px; margin:0 auto; padding:64px 28px 30px; display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px;" class="pbr-footer">
+      <div>
+        <div style="font-family:'Jost',sans-serif; font-size:9px; letter-spacing:.42em; text-transform:uppercase; color:var(--accent); margin-bottom:6px;">Nails</div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:26px; letter-spacing:.1em; text-transform:uppercase; color:#F4EEE4; font-weight:500; margin-bottom:18px;">Polished by Raizy</div>
+        <p style="font-weight:300; font-size:14px; line-height:1.7; color:#B7A992; max-width:300px; margin:0;">Certified Russian manicures — clean, structured and refined. By appointment only.</p>
+      </div>
+      <div>
+        <div style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:#9C8B77; margin-bottom:18px;">Explore</div>
+        <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="6">
+          <div onClick="{{ l.onClick }}" style="cursor:pointer; font-weight:300; font-size:14px; color:#D8CBB9; padding:6px 0;" style-hover="color:#F4EEE4;">{{ l.label }}</div>
+        </sc-for>
+      </div>
+      <div>
+        <div style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:#9C8B77; margin-bottom:18px;">Studio</div>
+        <div style="font-weight:300; font-size:14px; line-height:1.9; color:#D8CBB9;">{{ studioLocation }}<br>{{ studioPhone }}<br>{{ studioIg }}<br>{{ studioHours }}</div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.08); margin-top:30px;">
+      <div style="max-width:1200px; margin:0 auto; padding:18px 28px; display:flex; align-items:center; justify-content:space-between; gap:16px;">
+        <span style="font-size:12px; font-weight:300; color:#9C8B77;">© 2026 Polished by Raizy</span>
+        <span onClick="{{ goAdmin }}" style="cursor:pointer; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:#6E6253;" style-hover="color:#B7A992;">Owner access</span>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#A8927C&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;heroHeadline&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;The art of the\nRussian manicure&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;cream&quot;,&quot;blush&quot;],&quot;default&quot;:&quot;cream&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    const today = new Date();
+    this.state = {
+      view:'home', menuOpen:false,
+      bk: this.freshBooking(),
+      contact:{ name:'', phone:'', email:'', message:'', sent:false },
+      adminAuthed:false, adminCode:'', adminError:false, adminTab:'bookings',
+      adminCal:{ y:today.getFullYear(), m:today.getMonth() }, selectedDay:null,
+      openFaq:0,
+      newG:{ url:'', caption:'' },
+      data: this.loadData(),
+    };
+  }
+  get LS(){ return 'pbr_polished_v1'; }
+  freshBooking(){ return { step:1, serviceId:'russian', addons:{}, date:null, time:null, name:'', phone:'', email:'', notes:'', card:'' }; }
+  clone(o){ return JSON.parse(JSON.stringify(o)); }
+  cap(s){ return s ? s.charAt(0).toUpperCase()+s.slice(1) : ''; }
+  keyOf(d){ const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,'0'), da=String(d.getDate()).padStart(2,'0'); return y+'-'+m+'-'+da; }
+  fmtDate(key){ if(!key) return ''; const d=new Date(key+'T00:00:00'); return d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}); }
+  fmtShort(key){ if(!key) return ''; const d=new Date(key+'T00:00:00'); return d.toLocaleDateString('en-US',{month:'short',day:'numeric'}); }
+  timeRank(t){ const s=this.slots(); return s.indexOf(t); }
+  slots(){ return ['9:30 AM','11:00 AM','12:30 PM','2:00 PM','3:30 PM','5:00 PM']; }
+
+  defaultData(){
+    return {
+      settings:{ name:'Polished by Raizy', location:'Toms River, NJ', phone:'+1 (732) 503-9623', instagram:'@polished_by_raizy', hours:'By appointment only', deposit:20,
+        policy:'A $20 deposit reserves your appointment and is applied toward your service. Kindly give 48 hours notice to reschedule. Deposits are non-refundable for no-shows or same-day cancellations.' },
+      services:[
+        { id:'russian', name:'Russian Manicure', price:55, blurb:'Builder gel · soft or hard', desc:'Clean, structured, refined. Dry e-file technique with meticulous cuticle work and a hard / builder gel overlay for healthy, long-lasting wear.' },
+      ],
+      addons:[
+        { id:'repair', name:'Nail Repair', price:3, desc:'Reinforce a cracked or weakened natural nail.' },
+        { id:'tier1', name:'Tier 1 Design', price:5, desc:'Solid chrome · cat-eye · ombré' },
+        { id:'tier2', name:'Tier 2 Design', price:10, desc:'French · blooming gel · foil' },
+      ],
+      gallery:[
+        { id:'g0', url:'assets/russian-manicure.jpeg', caption:'Certified Russian manicure' },
+        { id:'g1', tone:'#E5D3C9', caption:'Soft nude builder gel' },
+        { id:'g2', tone:'#E9DDD0', caption:'Milky French' },
+        { id:'g3', tone:'#DFD3C4', caption:'Solid chrome' },
+        { id:'g4', tone:'#EADBD4', caption:'Blush ombré' },
+        { id:'g5', tone:'#E3D6C6', caption:'Cat-eye' },
+        { id:'g6', tone:'#E7D9CE', caption:'Almond structured set' },
+        { id:'g7', tone:'#E0D0C2', caption:'Foil accent' },
+      ],
+      bookings:[], contacts:[],
+    };
+  }
+  loadData(){
+    try{ const raw = localStorage.getItem(this.LS); if(raw){ const d=JSON.parse(raw); const def=this.defaultData(); return Object.assign({}, def, d, { settings: Object.assign({}, def.settings, d.settings||{}) }); } }catch(e){}
+    return this.defaultData();
+  }
+  saveData(data){ try{ localStorage.setItem(this.LS, JSON.stringify(data)); }catch(e){} this.setState({ data }); }
+  updateData(mut){ const d=this.clone(this.state.data); mut(d); this.saveData(d); }
+
+  go(v){ return ()=>{ this.setState({ view:v, menuOpen:false }); try{ window.scrollTo({top:0}); }catch(e){} }; }
+  setBk(patch){ this.setState(s=>({ bk:{...s.bk, ...patch} })); }
+
+  submitBooking(){
+    const bk=this.state.bk, d=this.clone(this.state.data);
+    const svc=d.services.find(s=>s.id===bk.serviceId);
+    const adds=d.addons.filter(a=>bk.addons[a.id]);
+    const total=(svc?svc.price:0)+adds.reduce((n,a)=>n+a.price,0);
+    d.bookings.push({ id:'bk_'+Date.now(), createdAt:Date.now(), serviceId:bk.serviceId, serviceName:svc?svc.name:'', addonNames:adds.map(a=>a.name), total, deposit:d.settings.deposit, date:bk.date, time:bk.time, name:bk.name, phone:bk.phone, email:bk.email, notes:bk.notes, status:'pending' });
+    this.saveData(d);
+    this.setBk({ step:4 });
+  }
+  submitContact(){
+    const c=this.state.contact; if(!c.name||!c.message) return;
+    this.updateData(d=>{ d.contacts.push({ id:'ct_'+Date.now(), createdAt:Date.now(), name:c.name, phone:c.phone, email:c.email, message:c.message }); });
+    this.setState({ contact:{ name:'', phone:'', email:'', message:'', sent:true } });
+  }
+  adminLogin(){ if((this.state.adminCode||'').trim().toLowerCase()==='raizy'){ this.setState({ adminAuthed:true, adminError:false }); } else { this.setState({ adminError:true }); } }
+
+  renderVals(){
+    const S=this.state, D=S.data, set=S.data.settings;
+    const accent=this.props.accentColor ?? '#A8927C';
+    const pageBg=(this.props.theme==='blush')?'#F0E2DD':'#EFE6D9';
+    const hh=this.props.heroHeadline ?? 'The art of the\nRussian manicure';
+    const hp=hh.split('\n');
+
+    const navDefs=[['Home','home'],['Services','services'],['About','about'],['Gallery','gallery'],['FAQ','faq'],['Contact','contact']];
+    const navLinks=navDefs.map(([label,v])=>({ label, active:S.view===v, color:S.view===v?'#473C30':'#6E6253', onClick:this.go(v) }));
+
+    // booking view models
+    const bk=S.bk;
+    const serviceOptions=D.services.map(s=>{ const sel=bk.serviceId===s.id; return { id:s.id, name:s.name, blurb:s.blurb||'', priceLabel:'$'+s.price, selected:sel, border:sel?'var(--accent)':'rgba(71,60,48,.14)', bg:sel?'#F2E8DA':'#FBF7F1', onSelect:()=>this.setBk({ serviceId:s.id }) }; });
+    const addonOptions=D.addons.map(a=>{ const on=!!bk.addons[a.id]; return { id:a.id, name:a.name, desc:a.desc||'', priceLabel:'+$'+a.price, checked:on, border:on?'var(--accent)':'rgba(71,60,48,.12)', bg:on?'#F2E8DA':'#FBF7F1', boxBorder:on?'var(--accent)':'rgba(71,60,48,.3)', boxBg:on?'var(--accent)':'transparent', tick:on?'✓':'', onToggle:()=>this.setBk({ addons:{...bk.addons, [a.id]:!bk.addons[a.id]} }) }; });
+    const base=new Date(); base.setHours(0,0,0,0);
+    const dayOptions=[]; for(let i=1;i<=21;i++){ const dt=new Date(base); dt.setDate(base.getDate()+i); const key=this.keyOf(dt); const sel=bk.date===key; dayOptions.push({ key, weekday:dt.toLocaleDateString('en-US',{weekday:'short'}), dayNum:dt.getDate(), monthLabel:dt.toLocaleDateString('en-US',{month:'short'}), selected:sel, border:sel?'var(--accent)':'rgba(71,60,48,.14)', bg:sel?'#473C30':'#FBF7F1', fg:sel?'#F4EEE4':'#3C3328', sub:sel?'#C9BCA9':'#9C8B77', onSelect:()=>this.setBk({ date:key, time:null }) }); }
+    const taken=(D.bookings||[]).filter(b=>b.date===bk.date && b.status!=='declined').map(b=>b.time);
+    const timeOptions=this.slots().map(t=>{ const dis=taken.includes(t); const sel=bk.time===t; return { label:t, selected:sel, disabled:dis, color:dis?'#B6A892':(sel?'#F4EEE4':'#473C30'), bg:dis?'#EFE6D9':(sel?'#473C30':'#FBF7F1'), border:sel?'#473C30':'rgba(71,60,48,.14)', strike:dis?'line-through':'none', onSelect:()=> dis?null:this.setBk({ time:t }) }; });
+    const stepDots=[1,2,3].map(n=>({ n:String(n), line:n<3, bg:bk.step>=n?'#473C30':'transparent', fg:bk.step>=n?'#F4EEE4':'#9C8B77', border:bk.step>=n?'#473C30':'rgba(71,60,48,.3)' }));
+    const svc=D.services.find(s=>s.id===bk.serviceId);
+    const selAddons=D.addons.filter(a=>bk.addons[a.id]);
+    const total=(svc?svc.price:0)+selAddons.reduce((n,a)=>n+a.price,0);
+    const bookingSummary={ serviceName:svc?svc.name:'—', addonsLabel:selAddons.length?selAddons.map(a=>a.name).join(', '):'None', totalLabel:'$'+total, depositLabel:'$'+set.deposit, dateLabel:bk.date?this.fmtDate(bk.date):'—', timeLabel:bk.time||'—' };
+    const canNext2=!!bk.date && !!bk.time;
+    const canSubmit=!!(bk.name&&bk.phone&&bk.email&&bk.card&&bk.card.replace(/\s/g,'').length>=12);
+
+    // services page
+    const servicesList=D.services.map(s=>({ id:s.id, name:s.name, blurb:s.blurb||'', desc:s.desc||'', priceLabel:'$'+s.price }));
+    const addonsList=D.addons.map(a=>({ name:a.name, desc:a.desc||'', priceLabel:'+$'+a.price }));
+
+    // gallery
+    const gallery=D.gallery.map(g=>({ id:g.id, isImg:!!g.url, url:g.url||'', tone:g.tone||'#E6D6C8', caption:g.caption||'' }));
+    const galleryTeaser=gallery.slice(0,4);
+
+    // faq
+    const faqs=[
+      { q:'Do you only offer Russian manicures?', a:'Yes. A certified dry Russian manicure is the foundation of every set — it gives the cleanest, most structured result and the longest wear.' },
+      { q:'How long does it last?', a:'With proper care, most clients enjoy 3 to 4 weeks before a fill. Builder gel keeps the natural nail protected and strong throughout.' },
+      { q:'How does booking work?', a:'Choose your service and request a date and time. A '+('$'+set.deposit)+' deposit confirms your slot and is applied toward your service. You will receive a confirmation once it is reviewed.' },
+      { q:'What is your cancellation policy?', a:set.policy },
+      { q:'Where are you located?', a:'Toms River, NJ. The exact studio address is shared privately once your appointment is confirmed.' },
+    ];
+    const faqItems=faqs.map((f,i)=>({ q:f.q, a:f.a, open:S.openFaq===i, sign:S.openFaq===i?'–':'+', onToggle:()=>this.setState({ openFaq:S.openFaq===i?-1:i }) }));
+    const aftercare=[
+      'Keep hands moisturised — cuticle oil twice daily keeps gel flexible and skin healthy.',
+      'Wear gloves for cleaning and dishes; harsh chemicals dull and lift gel.',
+      'Never peel or pick — it removes layers of the natural nail. Book a proper removal.',
+      'Avoid using nails as tools. Treat them as jewels, not tools.',
+      'Return every 3–4 weeks for a fill to maintain structure and shine.',
+    ];
+
+    // contact
+    const c=S.contact;
+
+    // admin
+    const bookingsView=(D.bookings||[]).slice().sort((a,b)=>b.createdAt-a.createdAt).map(b=>{
+      const sc={ pending:{bg:'#F3E4C9',fg:'#8A6D2F'}, confirmed:{bg:'#D8E6D2',fg:'#3F6B3A'}, declined:{bg:'#EADBD6',fg:'#9A5B4E'} }[b.status]||{bg:'#E8DDD0',fg:'#6E6253'};
+      return { id:b.id, name:b.name, phone:b.phone, email:b.email, serviceName:b.serviceName, addonsLabel:b.addonNames&&b.addonNames.length?b.addonNames.join(', '):'—', notes:b.notes||'', whenLabel:this.fmtDate(b.date)+' · '+b.time, totalLabel:'$'+b.total, depositLabel:'$'+b.deposit, status:b.status, statusLabel:this.cap(b.status), statusBg:sc.bg, statusFg:sc.fg,
+        onConfirm:()=>this.updateData(d=>{ const x=d.bookings.find(z=>z.id===b.id); if(x)x.status='confirmed'; }),
+        onDecline:()=>this.updateData(d=>{ const x=d.bookings.find(z=>z.id===b.id); if(x)x.status='declined'; }),
+        onDelete:()=>this.updateData(d=>{ d.bookings=d.bookings.filter(z=>z.id!==b.id); }) };
+    });
+    const contactsView=(D.contacts||[]).slice().sort((a,b)=>b.createdAt-a.createdAt).map(ct=>({ id:ct.id, name:ct.name, phone:ct.phone||'—', email:ct.email||'—', message:ct.message, timeLabel:new Date(ct.createdAt).toLocaleDateString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}), onDelete:()=>this.updateData(d=>{ d.contacts=d.contacts.filter(z=>z.id!==ct.id); }) }));
+
+    // calendar
+    const cal=S.adminCal; const first=new Date(cal.y,cal.m,1); const startW=first.getDay(); const dim=new Date(cal.y,cal.m+1,0).getDate(); const todayKey=this.keyOf(new Date());
+    const calCells=[]; for(let i=0;i<startW;i++) calCells.push({ blank:true, key:'b'+i });
+    for(let d=1;d<=dim;d++){ const dd=new Date(cal.y,cal.m,d); const key=this.keyOf(dd); const ap=(D.bookings||[]).filter(b=>b.date===key && b.status!=='declined'); const sel=S.selectedDay===key; calCells.push({ blank:false, key, dayNum:d, count:ap.length, hasAppts:ap.length>0, isToday:key===todayKey, selected:sel, bg:sel?'#473C30':(ap.length?'#F4E7CC':'#FBF7F1'), fg:sel?'#F4EEE4':'#473C30', onClick:()=>this.setState({ selectedDay:key }) }); }
+    const calMonthLabel=first.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+    const prevMonth=()=>{ let m=cal.m-1,y=cal.y; if(m<0){m=11;y--;} this.setState({ adminCal:{y,m}, selectedDay:null }); };
+    const nextMonth=()=>{ let m=cal.m+1,y=cal.y; if(m>11){m=0;y++;} this.setState({ adminCal:{y,m}, selectedDay:null }); };
+    const selectedDayLabel=S.selectedDay?this.fmtDate(S.selectedDay):'';
+    const selectedDayAppts=S.selectedDay?(D.bookings||[]).filter(b=>b.date===S.selectedDay && b.status!=='declined').sort((a,b)=>this.timeRank(a.time)-this.timeRank(b.time)).map(b=>({ time:b.time, name:b.name, serviceName:b.serviceName, statusLabel:this.cap(b.status) })):[];
+    const syncedEvents=(D.bookings||[]).filter(b=>b.status==='confirmed').sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(b=>({ id:b.id, when:this.fmtShort(b.date)+' · '+b.time, name:b.name, serviceName:b.serviceName }));
+
+    // editors
+    const editServices=D.services.map(s=>({ id:s.id, nameValue:s.name, priceValue:String(s.price), blurbValue:s.blurb||'', descValue:s.desc||'',
+      onName:e=>this.updateData(d=>{ const x=d.services.find(z=>z.id===s.id); if(x)x.name=e.target.value; }),
+      onPrice:e=>this.updateData(d=>{ const x=d.services.find(z=>z.id===s.id); if(x)x.price=parseFloat(e.target.value)||0; }),
+      onBlurb:e=>this.updateData(d=>{ const x=d.services.find(z=>z.id===s.id); if(x)x.blurb=e.target.value; }),
+      onDesc:e=>this.updateData(d=>{ const x=d.services.find(z=>z.id===s.id); if(x)x.desc=e.target.value; }),
+      onRemove:()=>this.updateData(d=>{ d.services=d.services.filter(z=>z.id!==s.id); }) }));
+    const addService=()=>this.updateData(d=>{ d.services.push({ id:'svc_'+Date.now(), name:'New service', price:0, blurb:'', desc:'' }); });
+    const editAddons=D.addons.map(a=>({ id:a.id, nameValue:a.name, priceValue:String(a.price), descValue:a.desc||'',
+      onName:e=>this.updateData(d=>{ const x=d.addons.find(z=>z.id===a.id); if(x)x.name=e.target.value; }),
+      onPrice:e=>this.updateData(d=>{ const x=d.addons.find(z=>z.id===a.id); if(x)x.price=parseFloat(e.target.value)||0; }),
+      onDesc:e=>this.updateData(d=>{ const x=d.addons.find(z=>z.id===a.id); if(x)x.desc=e.target.value; }),
+      onRemove:()=>this.updateData(d=>{ d.addons=d.addons.filter(z=>z.id!==a.id); }) }));
+    const addAddon=()=>this.updateData(d=>{ d.addons.push({ id:'add_'+Date.now(), name:'New add-on', price:0, desc:'' }); });
+    const editGallery=D.gallery.map(g=>({ id:g.id, isImg:!!g.url, url:g.url||'', tone:g.tone||'#E6D6C8', captionValue:g.caption||'',
+      onCaption:e=>this.updateData(d=>{ const x=d.gallery.find(z=>z.id===g.id); if(x)x.caption=e.target.value; }),
+      onRemove:()=>this.updateData(d=>{ d.gallery=d.gallery.filter(z=>z.id!==g.id); }) }));
+    const addGallery=()=>{ const ng=S.newG; this.updateData(d=>{ d.gallery.push({ id:'g_'+Date.now(), url:(ng.url||'').trim(), caption:(ng.caption||'New look').trim(), tone:'#E6D6C8' }); }); this.setState({ newG:{ url:'', caption:'' } }); };
+    const settingsFields=[
+      { key:'name', label:'Studio name', value:set.name },
+      { key:'location', label:'Location', value:set.location },
+      { key:'phone', label:'Phone', value:set.phone },
+      { key:'instagram', label:'Instagram', value:set.instagram },
+      { key:'hours', label:'Hours', value:set.hours },
+    ].map(f=>({ ...f, onChange:e=>this.updateData(d=>{ d.settings[f.key]=e.target.value; }) }));
+    const onDeposit=e=>this.updateData(d=>{ d.settings.deposit=parseFloat(e.target.value)||0; });
+    const onPolicy=e=>this.updateData(d=>{ d.settings.policy=e.target.value; });
+
+    const adminStats=[
+      { label:'Pending requests', value:String((D.bookings||[]).filter(b=>b.status==='pending').length) },
+      { label:'Confirmed', value:String((D.bookings||[]).filter(b=>b.status==='confirmed').length) },
+      { label:'Total bookings', value:String((D.bookings||[]).length) },
+      { label:'New messages', value:String((D.contacts||[]).length) },
+    ];
+    const adminTabs=[['bookings','Bookings'],['calendar','Calendar'],['contacts','Messages'],['pricing','Pricing'],['gallery','Gallery'],['settings','Settings']].map(([k,label])=>({ key:k, label, active:S.adminTab===k, color:S.adminTab===k?'#F4EEE4':'#6E6253', bg:S.adminTab===k?'#473C30':'transparent', onClick:()=>this.setState({ adminTab:k }) }));
+
+    return {
+      accent, pageBg, heroLine1:hp[0], heroLine2:hp[1]||'',
+      navLinks, menuOpen:S.menuOpen, toggleMenu:()=>this.setState({ menuOpen:!S.menuOpen }),
+      goHome:this.go('home'), goServices:this.go('services'), goAbout:this.go('about'), goGallery:this.go('gallery'), goBooking:this.go('booking'), goFaq:this.go('faq'), goContact:this.go('contact'), goAdmin:this.go('admin'), bookNow:this.go('booking'),
+      isHome:S.view==='home', isServices:S.view==='services', isAbout:S.view==='about', isGallery:S.view==='gallery', isBooking:S.view==='booking', isFaq:S.view==='faq', isContact:S.view==='contact', isAdmin:S.view==='admin',
+      studioName:set.name, studioLocation:set.location, studioPhone:set.phone, studioIg:set.instagram, studioHours:set.hours, depositValue:set.deposit, depositLabelTop:'$'+set.deposit, policyText:set.policy,
+      pillars:[
+        { num:'01', title:'Clean', body:'A dry, water-free technique and meticulous cuticle work for a flawless, refined finish.' },
+        { num:'02', title:'Structured', body:'Hard and builder gel sculpt strength and shape into every nail for lasting wear.' },
+        { num:'03', title:'Refined', body:'Healthy, long-lasting manicures — considered down to the smallest detail.' },
+      ],
+      galleryTeaser, gallery,
+      // booking
+      bkStep:bk.step, serviceOptions, addonOptions, dayOptions, timeOptions, bookingSummary, canNext2, stepDots,
+      bkNotDone:bk.step!==4, bkIs1:bk.step===1, bkIs2:bk.step===2, bkIs3:bk.step===3, bkIs4:bk.step===4,
+      next2Bg:canNext2?'#473C30':'#C9BCA9', submitBg:canSubmit?'#473C30':'#C9BCA9',
+      bkName:bk.name, bkPhone:bk.phone, bkEmail:bk.email, bkNotes:bk.notes, bkCard:bk.card, canSubmit,
+      onBkName:e=>this.setBk({ name:e.target.value }), onBkPhone:e=>this.setBk({ phone:e.target.value }), onBkEmail:e=>this.setBk({ email:e.target.value }), onBkNotes:e=>this.setBk({ notes:e.target.value }), onBkCard:e=>this.setBk({ card:e.target.value }),
+      bkTo1:()=>this.setBk({ step:1 }), bkTo2:()=>this.setBk({ step:2 }), bkTo3:()=>this.setBk({ step:3 }),
+      bkNext1:()=>this.setBk({ step:2 }), bkNext2:()=> canNext2 && this.setBk({ step:3 }),
+      submitBooking:()=>this.submitBooking(), resetBooking:()=>{ this.setState({ bk:this.freshBooking() }); },
+      // services
+      servicesList, addonsList,
+      // faq
+      faqItems, aftercare,
+      // contact
+      ctName:c.name, ctPhone:c.phone, ctEmail:c.email, ctMessage:c.message, ctSent:c.sent,
+      onCtName:e=>this.setState({ contact:{...c, name:e.target.value, sent:false} }), onCtPhone:e=>this.setState({ contact:{...c, phone:e.target.value} }), onCtEmail:e=>this.setState({ contact:{...c, email:e.target.value} }), onCtMessage:e=>this.setState({ contact:{...c, message:e.target.value, sent:false} }),
+      submitContact:()=>this.submitContact(),
+      // admin
+      adminAuthed:S.adminAuthed, adminCode:S.adminCode, adminError:S.adminError, onAdminCode:e=>this.setState({ adminCode:e.target.value, adminError:false }), adminLogin:()=>this.adminLogin(), adminLogout:()=>this.setState({ adminAuthed:false, adminCode:'' }),
+      adminStats, adminTabs, adminTab:S.adminTab,
+      bookingsView, contactsView,
+      calCells, calMonthLabel, prevMonth, nextMonth, selectedDay:S.selectedDay, selectedDayLabel, selectedDayAppts, syncedEvents,
+      editServices, addService, editAddons, addAddon,
+      editGallery, addGallery, newGUrl:S.newG.url, newGCaption:S.newG.caption, onNewGUrl:e=>this.setState({ newG:{...S.newG, url:e.target.value} }), onNewGCaption:e=>this.setState({ newG:{...S.newG, caption:e.target.value} }),
+      settingsFields, depositField:String(set.deposit), onDeposit, policyField:set.policy, onPolicy,
+    };
+  }
+}
+</script>
+</body>
+</html>
